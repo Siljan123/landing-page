@@ -39,12 +39,12 @@ const navItems: NavItem[] = [
   },
   {
     label: 'Good Governance',
-    href: '/goodGovernance',
+    href: '/good-governance',
     items: [
-      { label: 'Elected Officials', href: '/goodGovernance/elected-officials' },
-      { label: 'Ordinances & Executive Orders', href: '/goodGovernance/ordinances-executive-orders' },
-      { label: 'Bids and Awards Committee', href: '/goodGovernance/bids-and-awards-committee' },
-      { label: "Citizen's Charter", href: '/goodGovernance/citizens-charter' },
+      { label: 'Elected Officials', href: '/good-governance/elected-officials' },
+      { label: 'Ordinances & Executive Orders', href: '/good-governance/ordinances-executive-orders' },
+      { label: 'Bids and Awards Committee', href: '/good-governance/bids-and-awards-committee' },
+      { label: "Citizen's Charter", href: '/good-governance/citizens-charter' },
     ],
   },
   {

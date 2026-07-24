@@ -9,25 +9,25 @@ const subPages = [
   {
     title: 'Elected Officials',
     description: 'Profiles and executive / legislative responsibilities of municipal officials.',
-    href: '/goodGovernance/elected-officials',
+    href: '/good-governance/elected-officials',
     icon: UserCheck
   },
   {
     title: 'Ordinances & Executive Orders',
     description: 'Archive and public access to municipal ordinances, resolutions, and executive directives.',
-    href: '/goodGovernance/ordinances-executive-orders',
+    href: '/good-governance/ordinances-executive-orders',
     icon: FileText
   },
   {
     title: 'Bids and Awards Committee (BAC)',
     description: 'Transparent procurement notices, invitation to bid, bidding documents, and awarded contracts.',
-    href: '/goodGovernance/bids-and-awards-committee',
+    href: '/good-governance/bids-and-awards-committee',
     icon: Gavel
   },
   {
     title: "Citizen's Charter",
     description: 'Service standards, requirements, processing fees, and turnaround times for municipal transactions.',
-    href: '/goodGovernance/citizens-charter',
+    href: '/good-governance/citizens-charter',
     icon: BookOpen
   }
 ]

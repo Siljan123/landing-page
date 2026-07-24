@@ -3,17 +3,25 @@ import { ref } from 'vue'
 import { Search, FileText, CreditCard, Briefcase, BookOpen } from 'lucide-vue-next'
 
 const searchQuery = ref('')
-
+interface PopularTag {
+  label: string
+  icon: Component
+  link: string
+}
 const popularServices = [
-  { label: 'Civil Registry', icon: FileText },
-  { label: 'Pay Property Tax', icon: CreditCard },
-  { label: 'Register Business (BOSS)', icon: Briefcase },
-  { label: "Citizen's Charter", icon: BookOpen },
+  { label: 'Civil Registry', icon: FileText, link: '/good-governance/citizens-charter'},
+  { label: 'Pay Property Tax', icon: CreditCard,link: '/good-governance/citizens-charter' },
+  { label: 'Register Business (BOSS)', icon: Briefcase,link: '/good-governance/citizens-charter' },
+  { label: "Citizen's Charter", icon: BookOpen,link: '/good-governance/citizens-charter' },
 ]
 
 function handleSearch() {
   // hook up to router / service search logic
   console.log('searching for:', searchQuery.value)
+}
+
+function handleTagClick (tag:PopularTag){
+  navigateTo(tag.link)
 }
 </script>
 
@@ -54,12 +62,13 @@ function handleSearch() {
       <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
         <span class="text-sm text-slate-400">Popular:</span>
         <button
-          v-for="service in popularServices"
-          :key="service.label"
+          v-for="tag in popularServices"
+          :key="tag.label"
+          @click="handleTagClick(tag)"
           class="flex items-center gap-2 rounded-full border border-slate-600/50 bg-slate-800/40 px-4 py-2 text-sm font-medium text-blue-300 transition hover:bg-slate-700/50"
         >
-          <component :is="service.icon" class="h-4 w-4" />
-          {{ service.label }}
+          <component :is="tag.icon" class="h-4 w-4" />
+          {{ tag.label }}
         </button>
       </div>
     </div>
