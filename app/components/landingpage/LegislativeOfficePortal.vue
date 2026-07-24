@@ -62,48 +62,48 @@ const stats = {
 </script>
 
 <template>
-  <div class="min-h-screen dark:bg-black bg-slate-100 px-6 py-10 md:px-12">
+  <div class="min-h-screen px-6 py-10 md:px-12">
     <div class="mx-auto max-w-7xl dark:">
       <!-- Header -->
       <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div>
-          <h1 class="text-4xl font-extrabold tracking-tight dark:text-gray-100 text-slate-900">
+          <h1 class="text-4xl font-extrabold tracking-tight">
             The Legislative Office Portal
           </h1>
-          <p class="mt-2 text-slate-500">
+          <p class="mt-2">
             Sanggunian Bayan ordinances, active civic acts, session calendars, and committee
             rosters.
           </p>
         </div>
 
         <div
-          class="flex items-center gap-3 rounded-sm border border-slate-200 bg-white px-4 py-3 shadow-sm"
+          class="flex items-center gap-3 rounded-sm border px-4 py-3 shadow-sm"
         >
-          <Calendar class="h-4 w-4 text-violet-600" />
-          <span class="text-xs uppercase tracking-wide text-slate-400">Next Plenary Session:</span>
-          <span class="text-sm font-semibold text-violet-700">July 16, 2026 (09:00 AM)</span>
+          <Calendar class="h-4 w-4" />
+          <span class="text-xs uppercase tracking-wide">Next Plenary Session:</span>
+          <span class="text-sm font-semibold">July 16, 2026 (09:00 AM)</span>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 gap-6 dark:bg-black lg:grid-cols-[1fr_380px]">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_380px]">
         <!-- Left: Archives Hub -->
-        <div class="overflow-hidden rounded-sm border border-slate-200  dark:-bg-gray-700 shadow-sm">
+        <div class="overflow-hidden rounded-sm borderdark:-bg-gray-700 shadow-sm">
           <div
-            class="flex items-center justify-between  bg-gradient-to-r from-[#241a3d] to-[#3a2566] px-6 py-4"
+            class="flex items-center justify-between px-6 py-4"
           >
             <div class="flex items-center gap-2">
               <span class="h-2 w-2 rounded-sm bg-violet-400" />
-              <span class="text-sm font-bold tracking-wide text-white"
+              <span class="text-sm font-bold tracking-wide"
                 >LEGISLATIVE ARCHIVES HUB</span
               >
             </div>
-            <span class="rounded-full bg-white/10 px-3 py-1 text-xs text-slate-200">
+            <span class="rounded-fullpx-3 py-1 text-xs">
               Public Access Node
             </span>
           </div>
 
           <!-- Tabs -->
-          <div class="flex gap-6 border-b dark:bg-black dark:border-gray-500 border-slate-100 px-6">
+          <div class="flex gap-6 border-b px-6">
             <button
               v-for="tab in tabs"
               :key="tab.key"
@@ -112,7 +112,7 @@ const stats = {
               :class="
                 activeTab === tab.key
                   ? 'border-violet-600 text-violet-700'
-                  : 'border-transparent text-slate-500 hover:text-slate-700'
+                  : 'border-transparent'
               "
             >
               <component :is="tab.icon" class="h-4 w-4" />
@@ -121,11 +121,11 @@ const stats = {
           </div>
 
           <!-- Tab content -->
-          <div class="px-6 dark:bg-slate-900 py-5">
+          <div class="px-6 py-5">
             <template v-if="activeTab === 'ordinances'">
               <div class="mb-3 flex items-center justify-between">
-                <h2 class="font-semibold dark:text-gray-400 text-slate-900">Recently Enacted Municipal Ordinances</h2>
-                <span class="text-xs dark:text-gray-100 text-slate-400">Official Gazettes</span>
+                <h2 class="font-semibold text-slate-900">Recently Enacted Municipal Ordinances</h2>
+                <span class="text-xs">Official Gazettes</span>
               </div>
 
               <div class="divide-y divide-slate-100">
@@ -135,11 +135,11 @@ const stats = {
                   class="flex items-center justify-between gap-4 py-4"
                 >
                   <div>
-                    <p class="font-semibold text-slate-900">{{ ord.code }}</p>
-                    <p class="mt-1 text-sm text-slate-500">{{ ord.title }}</p>
+                    <p class="font-semibold">{{ ord.code }}</p>
+                    <p class="mt-1 text-sm">{{ ord.title }}</p>
                   </div>
                   <button
-                    class="flex shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200"
+                    class="flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium"
                   >
                     PDF
                     <Download class="h-3.5 w-3.5" />
@@ -149,7 +149,7 @@ const stats = {
             </template>
 
             <template v-else>
-              <div class="flex h-40 items-center justify-center text-sm text-slate-400">
+              <div class="flex h-40 items-center justify-center text-sm">
                 No {{ tabs.find((t) => t.key === activeTab)?.label.toLowerCase() }} to display yet.
               </div>
             </template>

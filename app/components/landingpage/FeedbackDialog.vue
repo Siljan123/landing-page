@@ -1,18 +1,6 @@
 <!-- components/FeedbackDialog.vue -->
 <script setup lang="ts">
 import { ref } from 'vue'
-import {
-  Dialog,
-  DialogTrigger,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-} from '@/components/ui/dialog'
-import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
 
 // const supabase = useSupabaseClient()
 

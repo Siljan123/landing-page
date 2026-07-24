@@ -177,15 +177,15 @@ function scrollToTop() {
 </script>
 
 <template>
-  <section class="dark:bg-gray-900 px-6 py-8">
+  <section class="px-6 py-8">
     <div class="mx-auto max-w-7xl">
-      <h2 class="text-3xl font-extrabold text-slate-900">Integrated Enterprise Suite</h2>
-      <p class="mt-2 text-slate-500">
+      <h2 class="text-3xl font-extrabold">Integrated Enterprise Suite</h2>
+      <p class="mt-2">
         Select a department module below to mount its active database, live telemetry, and control
         sub-systems.
       </p>
       <div
-        class="mt-4 grid grid-cols-1 gap-0 overflow-hidden rounded-lg w-full border dark:bg-gray-900 border-slate-100 dark:border-slate-800 bg-[#192748] lg:grid-cols-[340px_2fr]"
+        class="mt-4 grid grid-cols-1 gap-0 overflow-hidden rounded-lg w-full border dark:border-slate-800 bg-[#192748] lg:grid-cols-[340px_2fr]"
       >
         <!-- Sidebar -->
         <div class="border-b border-slate-800 p-5 lg:border-b-0 lg:border-r">

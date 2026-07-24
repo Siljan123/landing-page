@@ -1,5 +1,14 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  experimental: {
+    appManifest: false
+  },
+  extends: ['./shared'],
+  alias: {
+    '@/components/ui': '~/shared/components/ui',
+    '@/components/ui/*': '~/shared/components/ui/*',
+    '@/lib/utils': '~/app/lib/utils'
+  },
   modules:[
     '@nuxtjs/tailwindcss',
     'shadcn-nuxt',
@@ -8,18 +17,8 @@ export default defineNuxtConfig({
   ],
   
   shadcn: {
-    /**
-     * Prefix for all the imported component.
-     * @default "Ui"
-     */
     prefix: '',
-    /**
-     * Directory that the component lives in.
-     * Will respect the Nuxt aliases.
-     * @link https://nuxt.com/docs/api/nuxt-config#alias
-     * @default "@/components/ui"
-     */
-    componentDir: '@/components/ui'
+    componentDir: './shared/components/ui'
   },
   colorMode: {
     preference: 'system', // default value of $colorMode.preference

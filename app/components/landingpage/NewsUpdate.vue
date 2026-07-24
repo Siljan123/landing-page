@@ -1,13 +1,6 @@
 <script setup lang="ts">
 
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-  type CarouselApi,
-} from '@/components/ui/carousel'
+import type { CarouselApi } from '~~/shared/components/ui/carousel'
 import { ImageIcon } from 'lucide-vue-next'
 
 interface NewsItem {
