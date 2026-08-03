@@ -34,13 +34,15 @@ const subPages = [
 </script>
 
 <template>
+ 
   <div class="min-h-screen bg-slate-50 dark:bg-[#0b1120] text-slate-800 dark:text-slate-200 transition-colors duration-300">
-    <div class="bg-gradient-to-r from-blue-900 via-slate-900 to-blue-950 px-4 py-12 text-white sm:px-6 lg:px-24">
+    <div class="bg-linear-to-r from-blue-900 via-slate-900 to-blue-950 px-4 py-12 text-white sm:px-6 lg:px-24">
       <div class="mx-auto max-w-7xl">
         <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-400 mb-2">
-          <span>Home</span>
+          <span>Home</span> 
           <span>/</span>
-          <span>Business</span>
+          <span>Business</span>    
+          <NuxtImg src="/assets/logo/cat.jpg"/>
         </div>
         <div class="flex items-center gap-3 mb-2">
           <Briefcase class="h-8 w-8 text-blue-400 shrink-0" />

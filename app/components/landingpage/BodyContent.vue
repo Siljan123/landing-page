@@ -20,7 +20,7 @@ import {
 const searchQuery = ref('')
 const isDropdownOpen = ref(false)
 const searchContainerRef = ref<HTMLElement | null>(null)
-
+const model = ref(['wew','wwww'])
 interface SearchableItem {
   label: string
   category?: string

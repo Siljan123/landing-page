@@ -22,11 +22,11 @@ const documents = [
           <span>/</span>
           <NuxtLink to="/goodGovernance" class="hover:underline">Good Governance</NuxtLink>
           <span>/</span>
-          <span>Ordinances & Executive Orders</span>
+          <span>Ordinances &amp; Executive Orders</span>
         </div>
         <div class="flex items-center gap-3 mb-2">
           <FileText class="h-8 w-8 text-blue-400 shrink-0" />
-          <h1 class="text-3xl font-extrabold sm:text-4xl">Ordinances & Executive Orders</h1>
+          <h1 class="text-3xl font-extrabold sm:text-4xl">Ordinances &amp; Executive Orders</h1>
         </div>
         <p class="mt-2 max-w-3xl text-sm sm:text-base text-slate-300">
           Public repository of municipal ordinances, legislative resolutions, and executive directives.

@@ -79,6 +79,19 @@ const navItems: NavItem[] = [
   },
 ]
 
+const route = useRoute()
+
+function isNavItemActive(item: NavItem) {
+  if (route.path === item.href || (item.href !== '/' && route.path.startsWith(item.href))) {
+    return true
+  }
+  return item.items.some(sub => route.path === sub.href || route.path.startsWith(sub.href))
+}
+
+function isSubItemActive(sub: SubItem) {
+  return route.path === sub.href || route.path.startsWith(sub.href)
+}
+
 const openMenu = ref<string | null>(null)
 function toggleMenu(label: string) {
   openMenu.value = openMenu.value === label ? null : label
@@ -127,26 +140,47 @@ function closeMobileMenu() {
         >
           <NuxtLink
             :to="item.href"
-            class="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 transition hover:text-blue-600 dark:hover:text-blue-400"
+            class="flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-all duration-200"
+            :class="
+              isNavItemActive(item)
+                ? 'bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400 font-semibold shadow-xs ring-1 ring-blue-500/20'
+                : 'text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100/60 dark:hover:bg-slate-800/60'
+            "
           >
-            {{ item.label }}
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <span>{{ item.label }}</span>
+            <svg
+              class="h-4 w-4 transition-transform duration-200"
+              :class="openMenu === item.label ? 'rotate-180 text-blue-600 dark:text-blue-400' : ''"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
               <path d="M6 9l6 6 6-6" />
             </svg>
           </NuxtLink>
 
           <div
             v-if="openMenu === item.label"
-            class="absolute left-0 top-full z-50 min-w-[220px] rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f172a] py-2 shadow-lg"
+            class="absolute left-0 top-full z-50 min-w-[230px] rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f172a] py-1.5 shadow-xl"
           >
             <NuxtLink
               v-for="sub in item.items"
               :key="sub.label"
               :to="sub.href"
-              class="block px-4 py-2 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400"
+              class="flex items-center justify-between px-4 py-2.5 text-sm transition-colors rounded-md mx-1"
+              :class="
+                isSubItemActive(sub)
+                  ? 'bg-blue-50 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400 font-semibold'
+                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:text-blue-600 dark:hover:text-blue-400'
+              "
               @click="openMenu = null"
             >
-              {{ sub.label }}
+              <span>{{ sub.label }}</span>
+              <span
+                v-if="isSubItemActive(sub)"
+                class="h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-blue-400"
+              />
             </NuxtLink>
           </div>
         </div>
@@ -207,7 +241,12 @@ function closeMobileMenu() {
         <div class="flex items-center justify-between py-3">
           <NuxtLink
             :to="item.href"
-            class="text-sm font-bold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400"
+            class="text-sm font-bold transition-colors"
+            :class="
+              isNavItemActive(item)
+                ? 'text-blue-600 dark:text-blue-400 font-extrabold'
+                : 'text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400'
+            "
             @click="closeMobileMenu"
           >
             {{ item.label }}
@@ -230,10 +269,19 @@ function closeMobileMenu() {
             v-for="sub in item.items"
             :key="sub.label"
             :to="sub.href"
-            class="block py-1.5 text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400"
+            class="flex items-center justify-between py-1.5 px-2.5 rounded-md text-sm transition-colors"
+            :class="
+              isSubItemActive(sub)
+                ? 'bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 font-semibold'
+                : 'text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400'
+            "
             @click="closeMobileMenu"
           >
-            {{ sub.label }}
+            <span>{{ sub.label }}</span>
+            <span
+              v-if="isSubItemActive(sub)"
+              class="h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-blue-400"
+            />
           </NuxtLink>
         </div>
       </div>

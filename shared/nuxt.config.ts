@@ -1,12 +1,10 @@
+import { createResolver } from 'nuxt/kit'
+import { defineNuxtConfig } from 'nuxt/config'
+const { resolve } = createResolver(import.meta.url)
+
 export default defineNuxtConfig({
-  alias: {
-    '@/components/ui': '~/shared/components/ui',
-    '@/components/ui/*': '~/shared/components/ui/*',
-    '@/lib/utils': '~/shared/lib/utils'
-  },
+
+  css: [resolve('./assets/css/tailwind.css')],
   modules: ['shadcn-nuxt','@nuxtjs/tailwindcss'],
-  shadcn: {
-    prefix: '',
-    componentDir: './components/ui'
-  }
+  
 })

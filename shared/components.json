@@ -13,12 +13,10 @@
   "iconLibrary": "lucide",
   "rtl": false,
   "pointer": false,
-  "aliases": {
-    "components": "@/components",
-    "utils": "@/lib/utils",
-    "ui": "@/components/ui",
-    "lib": "@/lib",
-    "composables": "@/composables"
-  },
+"aliases": {
+  "components": "@/components",
+  "utils": "@/lib/utils",
+  "ui": "@/components/ui"
+},
   "registries": {}
 }
